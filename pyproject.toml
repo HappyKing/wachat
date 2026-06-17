@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "wachat"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[project.scripts]
+wachat = "wachat:main"
