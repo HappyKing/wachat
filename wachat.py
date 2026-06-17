@@ -105,14 +105,14 @@ def cmd_ingest(args):
     files_to_parse = []  # list of (conv_id, lines)
 
     if src.suffix.lower() == '.zip':
-        conv_id = conv_id_from_filename(src.name)
+        conv_id = args.name or conv_id_from_filename(src.name)
         with zipfile.ZipFile(src) as zf:
             for name in zf.namelist():
                 if name.endswith('.txt'):
                     lines = zf.read(name).decode('utf-8', errors='replace').splitlines()
                     files_to_parse.append((conv_id, lines))
     else:
-        conv_id = conv_id_from_filename(src.name)
+        conv_id = args.name or conv_id_from_filename(src.name)
         lines = src.read_text(encoding='utf-8', errors='replace').splitlines()
         files_to_parse.append((conv_id, lines))
 
@@ -257,6 +257,7 @@ def main():
 
     pi = sub.add_parser('ingest')
     pi.add_argument('file')
+    pi.add_argument('--name')
 
     sub.add_parser('list')
 
